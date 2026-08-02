@@ -1,0 +1,38 @@
+<header class="site-header<%= theme.autohide_header ? ' site-header--autohide' : '' %>" id="siteHeader">
+  <nav class="navbar navbar-expand-lg">
+    <div class="header-inner">
+      <a class="navbar-brand" href="<%- url_for('/') %>">
+        <span class="brand-mark"></span><%= config.title %>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#navMenu" aria-controls="navMenu"
+              aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <% for (const name in (theme.menu || {})) { %>
+            <li class="nav-item">
+              <a class="nav-link" href="<%- url_for(theme.menu[name]) %>"><%= name %></a>
+            </li>
+          <% } %>
+          <% for (const icon in (theme.links || {})) { %>
+            <li class="nav-item">
+              <a class="nav-link nav-icon" href="<%= theme.links[icon] %>" target="_blank" rel="noopener" aria-label="<%= icon %>">
+                <i class="bi bi-<%= icon %>"></i>
+              </a>
+            </li>
+          <% } %>
+          <li class="nav-item">
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle colour theme">
+              <i class="bi bi-moon-stars theme-toggle__dark"></i>
+              <i class="bi bi-sun theme-toggle__light"></i>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

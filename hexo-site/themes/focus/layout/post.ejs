@@ -1,0 +1,64 @@
+<div class="docs-layout">
+
+  <!-- Left sidebar: site / posts navigation (Docusaurus-style) -->
+  <aside class="docs-sidebar" id="docsSidebar">
+    <div class="docs-sidebar__inner">
+      <div class="docs-sidebar__group">
+        <div class="docs-sidebar__title">導覽</div>
+        <ul class="docs-sidebar__list">
+          <% for (const name in (theme.menu || {})) { %>
+            <li><a href="<%- url_for(theme.menu[name]) %>"><%= name %></a></li>
+          <% } %>
+        </ul>
+      </div>
+      <div class="docs-sidebar__group">
+        <div class="docs-sidebar__title">文章</div>
+        <ul class="docs-sidebar__list">
+          <% site.posts.sort('date', -1).each(function (p) { %>
+            <li>
+              <a class="<%= p.path === page.path ? 'is-active' : '' %>" href="<%- url_for(p.path) %>"><%= p.title %></a>
+            </li>
+          <% }) %>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Center: article -->
+  <article class="docs-content post">
+    <header class="post__header">
+      <h1 class="post__title"><%= page.title %></h1>
+      <div class="post__meta">
+        <i class="bi bi-calendar3"></i> <%= date(page.date, 'YYYY-MM-DD') %>
+        <% if (page.categories && page.categories.length) { %>
+          <span class="dot">·</span>
+          <% page.categories.each(function (c) { %><a class="meta-link" href="<%- url_for(c.path) %>"><%= c.name %></a><% }) %>
+        <% } %>
+      </div>
+    </header>
+
+    <div class="post__content markdown-body">
+      <%- page.content %>
+    </div>
+
+    <% if (page.tags && page.tags.length) { %>
+    <div class="post__tags">
+      <% page.tags.each(function (t) { %><a class="tag-pill" href="<%- url_for(t.path) %>">#<%= t.name %></a><% }) %>
+    </div>
+    <% } %>
+
+    <nav class="post__nav">
+      <% if (page.prev) { %><a class="post__nav-prev" href="<%- url_for(page.prev.path) %>"><i class="bi bi-chevron-left"></i> <%= page.prev.title %></a><% } %>
+      <% if (page.next) { %><a class="post__nav-next" href="<%- url_for(page.next.path) %>"><%= page.next.title %> <i class="bi bi-chevron-right"></i></a><% } %>
+    </nav>
+  </article>
+
+  <!-- Right sidebar: "On this page" table of contents -->
+  <aside class="docs-toc" id="docsToc">
+    <div class="docs-toc__inner">
+      <div class="docs-toc__title">On this page</div>
+      <%- toc(page.content, { list_number: false, max_depth: 3 }) %>
+    </div>
+  </aside>
+
+</div>

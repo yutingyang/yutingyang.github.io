@@ -1,0 +1,12 @@
+<div class="narrow-container">
+<article class="post">
+  <% if (page.title) { %>
+  <header class="post__header">
+    <h1 class="post__title"><%= page.title %></h1>
+  </header>
+  <% } %>
+  <div class="post__content markdown-body">
+    <%- page.content %>
+  </div>
+</article>
+</div>

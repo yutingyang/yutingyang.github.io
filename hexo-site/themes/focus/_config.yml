@@ -1,0 +1,22 @@
+# Focus theme config
+# Navigation menu shown in the header (right side)
+menu:
+  Home: /
+  Archives: /archives
+
+# External links shown as icons in the header.
+# key = Bootstrap Icons name (https://icons.getbootstrap.com/), value = URL
+links:
+  # github: https://github.com/yutingyang
+
+# Accent colour used across the site (buttons, links, progress bar)
+accent: "#4f46e5"
+
+# Show reading progress bar at the very top on scroll
+reading_progress: true
+
+# Auto-hide the header when scrolling down, reveal when scrolling up
+autohide_header: true
+
+# Footer text (falls back to site author)
+footer_note: "Built with Hexo + Bootstrap"

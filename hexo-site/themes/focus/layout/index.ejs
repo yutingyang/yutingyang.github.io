@@ -1,0 +1,16 @@
+<div class="narrow-container">
+<% if (is_home() && page.current === 1) { %>
+<section class="hero">
+  <h1 class="hero__title"><%= config.title %></h1>
+  <% if (config.subtitle || config.description) { %>
+  <p class="hero__subtitle"><%= config.subtitle || config.description %></p>
+  <% } %>
+</section>
+<% } %>
+
+<%- partial('_partial/post-list', { posts: page.posts }) %>
+
+<% if (page.total > 1) { %>
+<nav class="pager"><%- paginator({ prev_text: '<i class="bi bi-chevron-left"></i> Prev', next_text: 'Next <i class="bi bi-chevron-right"></i>' }) %></nav>
+<% } %>
+</div>

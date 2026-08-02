@@ -1,0 +1,14 @@
+<div class="narrow-container">
+<header class="page-head">
+  <h1 class="page-title">
+    <% if (is_archive()) { %>Archives<% } else if (page.category) { %>Category: <%= page.category %><% } else if (page.tag) { %>Tag: <%= page.tag %><% } else { %><%= page.title || 'Posts' %><% } %>
+  </h1>
+  <% if (page.total) { %><p class="page-sub"><%= site.posts.length %> posts total</p><% } %>
+</header>
+
+<%- partial('_partial/post-list', { posts: page.posts }) %>
+
+<% if (page.total > 1) { %>
+<nav class="pager"><%- paginator({ prev_text: '<i class="bi bi-chevron-left"></i> Prev', next_text: 'Next <i class="bi bi-chevron-right"></i>' }) %></nav>
+<% } %>
+</div>

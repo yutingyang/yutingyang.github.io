@@ -1,0 +1,8 @@
+<footer class="site-footer">
+  <div class="container">
+    <p class="mb-0">
+      © <%= date(Date.now(), 'YYYY') %> <%= config.author || config.title %>
+      <% if (theme.footer_note) { %><span class="footer-sep">·</span> <%= theme.footer_note %><% } %>
+    </p>
+  </div>
+</footer>
