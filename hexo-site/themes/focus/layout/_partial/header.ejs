@@ -12,12 +12,17 @@
       </button>
 
       <div class="collapse navbar-collapse" id="navMenu">
-        <ul class="navbar-nav ms-auto align-items-lg-center">
+        <!-- Left group: primary menu, sitting right next to the brand -->
+        <ul class="navbar-nav me-auto align-items-lg-center">
           <% for (const name in (theme.menu || {})) { %>
             <li class="nav-item">
               <a class="nav-link" href="<%- url_for(theme.menu[name]) %>"><%= name %></a>
             </li>
           <% } %>
+        </ul>
+
+        <!-- Right group: external links + theme toggle -->
+        <ul class="navbar-nav align-items-lg-center">
           <% for (const icon in (theme.links || {})) { %>
             <li class="nav-item">
               <a class="nav-link nav-icon" href="<%= theme.links[icon] %>" target="_blank" rel="noopener" aria-label="<%= icon %>">
